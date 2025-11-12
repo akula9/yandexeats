@@ -1,0 +1,1012 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Новые тематики Eda Support</title>
+<style>
+  :root{
+    --bg: #fff7ed;
+    --card: #ffffff;
+    --accent1: #ffb300; /* warm yellow */
+    --accent2: #ffcd4d; /* lighter */
+    --accent3: #fff3d6; /* very light */
+    --text-dark: #3b2f00;
+    --muted: #7a6a4a;
+    --shadow: rgba(59,47,0,0.12);
+  }
+
+  html,body{height:100%;}
+  body{
+    margin:0;
+    font-family: Inter, "Yandex Sans", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+    background: linear-gradient(180deg,var(--bg) 0%, #fffaf2 100%);
+    color:var(--text-dark);
+    -webkit-font-smoothing:antialiased;
+    -moz-osx-font-smoothing:grayscale;
+    padding:28px;
+    display:flex;
+    align-items:flex-start;
+    justify-content:center;
+  }
+
+  .container{
+    width:100%;
+    max-width:980px;
+    background:var(--card);
+    border-radius:18px;
+    box-shadow: 0 10px 30px var(--shadow);
+    padding:28px;
+  }
+
+  h1{
+    margin:0 0 18px 0;
+    font-size:22px;
+    text-align:center;
+    color:var(--text-dark);
+    letter-spacing:0.2px;
+    font-weight:700;
+  }
+
+  .controls{display:flex;gap:8px;justify-content:center;margin-bottom:18px;}
+
+  /* Tree styles */
+  ul.tree-root, ul.nested{list-style:none;margin:0;padding-left:0;}
+  ul.nested{padding-left:14px;margin-top:8px;}
+  li{margin:8px 0;}
+
+  .node{
+    display:inline-block;
+    min-width:220px;
+    text-align:left;
+    padding:10px 14px;
+    border-radius:12px;
+    border:none;
+    font-size:14px;
+    font-weight:600;
+    box-shadow: 0 6px 0 rgba(0,0,0,0.06), 0 3px 10px rgba(0,0,0,0.06);
+    transition:transform .14s ease, box-shadow .14s ease;
+    cursor:pointer;
+    outline:none;
+  }
+
+  .node:active{transform:translateY(1px);}
+  .node:hover{transform:translateY(-4px);box-shadow:0 18px 30px rgba(0,0,0,0.08);}
+
+  /* level colors - different warm shades */
+  .level1{ background: linear-gradient(180deg,var(--accent1), #ffb84a); color:var(--text-dark); box-shadow: 0 8px 18px rgba(255,179,0,0.12);}
+  .level2{ background: linear-gradient(180deg,var(--accent2), #ffd46a); color:var(--text-dark); box-shadow: 0 6px 16px rgba(255,205,77,0.10); margin-left:8px; }
+  .level3{ background: linear-gradient(180deg,var(--accent3), #fff1c9); color:var(--muted); font-weight:600; margin-left:14px; }
+
+  /* has-children indicator */
+  .has-children{ position:relative; padding-right:34px; }
+  .has-children::after{
+    content: '▸';
+    position:absolute;
+    right:12px;
+    top:50%;
+    transform:translateY(-50%);
+    opacity:0.9;
+    transition:transform .12s ease;
+    font-size:14px;
+    color: rgba(0,0,0,0.6);
+  }
+  .has-children.open::after{ transform:translateY(-50%) rotate(90deg); }
+
+  /* leaf style */
+  .leaf{ box-shadow: none; }
+
+  /* nested lists hidden by default */
+  .nested{ display:none; margin-top:8px; }
+
+  /* open nested */
+  .nested.open{ display:block; }
+
+  /* responsive */
+  @media (max-width:720px){
+    .node{min-width:unset;width:100%;}
+  }
+
+  /* small helper */
+  .note{font-size:13px;color:var(--muted);text-align:center;margin-top:12px;}
+</style>
+</head>
+<body>
+  <div class="container">
+    <h1>Новые тематики Eda Support</h1>
+
+    <!-- Tree -->
+    <ul class='tree-root'>
+<li>
+<button class='node level1 has-children'>Клиенты</button>
+<ul class='nested'>
+<li>
+<button class='node level2 has-children'>Вопрос по боксам</button>
+<ul class='nested'>
+<li><button class='node level3 leaf'>Клиент не удовлетворен боксом</button></li>
+<li><button class='node level3 leaf'>Неверная упаковка</button></li>
+<li><button class='node level3 leaf'>Упаковка повреждена</button></li>
+</ul>
+</li>
+<li>
+<button class='node level2 has-children'>Изменение активного заказа</button>
+<ul class='nested'>
+<li><button class='node level3 leaf'>Вопросы по изменению заказа</button></li>
+<li><button class='node level3 leaf'>Добавить / Изменить комментарий к заказу</button></li>
+<li><button class='node level3 leaf'>Добавить / удалить блюда / позиции</button></li>
+<li><button class='node level3 leaf'>Добавить/Изменить сумму, с которой нужна сдача</button></li>
+<li><button class='node level3 leaf'>Жалоба на изменение заказа</button></li>
+<li><button class='node level3 leaf'>Изменить адрес</button></li>
+<li><button class='node level3 leaf'>Изменить время доставки</button></li>
+<li><button class='node level3 leaf'>Изменить способ доставки</button></li>
+<li><button class='node level3 leaf'>Изменить способ оплаты</button></li>
+</ul>
+</li>
+<li>
+<button class='node level2 has-children'>Качество еды</button>
+<ul class='nested'>
+<li><button class='node level3 leaf'>Заказ плохо упакован</button></li>
+<li><button class='node level3 leaf'>Заказ повреждён</button></li>
+<li><button class='node level3 leaf'>Инородный предмет в еде</button></li>
+<li><button class='node level3 leaf'>Истёк срок годности</button></li>
+<li><button class='node level3 leaf'>Не удовлетворен температурой</button></li>
+<li><button class='node level3 leaf'>Не удовлетворён вкусом или порцией</button></li>
+<li><button class='node level3 leaf'>Пищевое отравление</button></li>
+<li><button class='node level3 leaf'>Пищевое отравление Ultima</button></li>
+<li><button class='node level3 leaf'>Позиция испорчена</button></li>
+</ul>
+</li>
+<li>
+<button class='node level2 has-children'>Маркетплейс</button>
+<ul class='nested'>
+<li><button class='node level3 leaf'>Доставлен с опозданием</button></li>
+<li><button class='node level3 leaf'>Заказ на время доставили раньше</button></li>
+<li><button class='node level3 leaf'>Клиент не получил заказ</button></li>
+<li><button class='node level3 leaf'>Мой заказ принят/оформлен?</button></li>
+<li><button class='node level3 leaf'>Нет опоздания на этапе доставки курьером</button></li>
+<li><button class='node level3 leaf'>Нет опоздания на этапе подтверждения</button></li>
+<li><button class='node level3 leaf'>Нет опоздания на этапе приготовления</button></li>
+<li><button class='node level3 leaf'>Опоздание на этапе доставки курьером</button></li>
+<li><button class='node level3 leaf'>Опоздание на этапе подтверждения</button></li>
+<li><button class='node level3 leaf'>Опоздание на этапе приготовления</button></li>
+<li><button class='node level3 leaf'>Почему отменили заказ?</button></li>
+</ul>
+</li>
+<li>
+<button class='node level2 has-children'>Наша доставка</button>
+<ul class='nested'>
+<li><button class='node level3 leaf'>Доставлен с опозданием</button></li>
+<li><button class='node level3 leaf'>Заказ на время доставили раньше</button></li>
+<li><button class='node level3 leaf'>Клиент не получил заказ</button></li>
+<li><button class='node level3 leaf'>Мой заказ принят/оформлен?</button></li>
+<li><button class='node level3 leaf'>Нет опоздания на этапе доставки курьером</button></li>
+<li><button class='node level3 leaf'>Нет опоздания на этапе подтверждения</button></li>
+<li><button class='node level3 leaf'>Нет опоздания на этапе приготовления</button></li>
+<li><button class='node level3 leaf'>Опоздание на этапе доставки курьером</button></li>
+<li><button class='node level3 leaf'>Опоздание на этапе подтверждения</button></li>
+<li><button class='node level3 leaf'>Опоздание на этапе приготовления</button></li>
+<li><button class='node level3 leaf'>Почему отменили заказ?</button></li>
+</ul>
+</li>
+<li>
+<button class='node level2 has-children'>Не нашел подходящей тематики</button>
+<ul class='nested'>
+<li><button class='node level3 leaf'>Не нашел подходящей тематики</button></li>
+</ul>
+</li>
+<li>
+<button class='node level2 has-children'>Не озвучил свой вопрос</button>
+<ul class='nested'>
+<li><button class='node level3 leaf'>Не озвучил свой вопрос</button></li>
+</ul>
+</li>
+<li>
+<button class='node level2 has-children'>Нерелевантное обращение курьера</button>
+<ul class='nested'>
+<li><button class='node level3 leaf'>Нерелевантное обращение курьера</button></li>
+</ul>
+</li>
+<li>
+<button class='node level2 has-children'>Общие вопросы</button>
+<ul class='nested'>
+<li><button class='node level3 leaf'>Благодарность</button></li>
+<li><button class='node level3 leaf'>Благодарность агенту</button></li>
+<li><button class='node level3 leaf'>Вопрос уже решен</button></li>
+<li><button class='node level3 leaf'>Вопросы по акциям</button></li>
+<li><button class='node level3 leaf'>Вопросы по сервису</button></li>
+<li><button class='node level3 leaf'>Вопросы по сервису Ultima</button></li>
+<li><button class='node level3 leaf'>Вопросы по сотрудничеству</button></li>
+<li><button class='node level3 leaf'>Вопросы про Яндекс.Плюс</button></li>
+<li><button class='node level3 leaf'>Дублирующее обращение</button></li>
+<li><button class='node level3 leaf'>Жалоба</button></li>
+<li><button class='node level3 leaf'>Жалоба на оператора</button></li>
+<li><button class='node level3 leaf'>Жалоба на робоколл</button></li>
+<li><button class='node level3 leaf'>Обращается по вопросам Яндекс.Такси</button></li>
+<li><button class='node level3 leaf'>Стоимость доставки</button></li>
+<li><button class='node level3 leaf'>Трудоустройство</button></li>
+</ul>
+</li>
+<li>
+<button class='node level2 has-children'>Оплата</button>
+<ul class='nested'>
+<li><button class='node level3 leaf'>Вопрос по списаниям</button></li>
+<li><button class='node level3 leaf'>Запрос чека</button></li>
+<li><button class='node level3 leaf'>Массовая проблема с разблокировкой средств по заказам</button></li>
+<li><button class='node level3 leaf'>Наличный способ оплаты</button></li>
+<li><button class='node level3 leaf'>Не прошла оплата заказа</button></li>
+<li><button class='node level3 leaf'>Привязать / удалить карты</button></li>
+<li><button class='node level3 leaf'>Работа сервиса</button></li>
+<li><button class='node level3 leaf'>Стоимость сервисного сбора</button></li>
+<li><button class='node level3 leaf'>Чаевые</button></li>
+</ul>
+</li>
+<li>
+<button class='node level2 has-children'>Отмена заказа</button>
+<ul class='nested'>
+<li><button class='node level3 leaf'>Заказал в другой службе доставки</button></li>
+<li><button class='node level3 leaf'>Заказал в другом ресторане</button></li>
+<li><button class='node level3 leaf'>Курьер отказался от заказа</button></li>
+<li><button class='node level3 leaf'>Не сможет принять заказ</button></li>
+<li><button class='node level3 leaf'>Отмена из-за опоздания</button></li>
+<li><button class='node level3 leaf'>Отсутствует позиция</button></li>
+<li><button class='node level3 leaf'>Передумал заказывать</button></li>
+<li><button class='node level3 leaf'>Таймаут оплаты</button></li>
+<li><button class='node level3 leaf'>Указан неверный адрес</button></li>
+</ul>
+</li>
+<li>
+<button class='node level2 has-children'>Получил неверный заказ</button>
+<ul class='nested'>
+<li><button class='node level3 leaf'>Блюдо не соответствует описанию</button></li>
+<li><button class='node level3 leaf'>Доставлен с приборами (не просил приборы)</button></li>
+<li><button class='node level3 leaf'>Заказ доставлен без приборов</button></li>
+<li><button class='node level3 leaf'>Заказ полностью неверный</button></li>
+<li><button class='node level3 leaf'>Не учтен комментарий к приготовлению</button></li>
+<li><button class='node level3 leaf'>Неверное блюдо</button></li>
+<li><button class='node level3 leaf'>Отсутствуют соус / специи</button></li>
+<li><button class='node level3 leaf'>Отсутствующее блюдо</button></li>
+<li><button class='node level3 leaf'>Ресторан не соблюдает условия акции</button></li>
+</ul>
+</li>
+<li>
+<button class='node level2 has-children'>Приложение и аккаунт</button>
+<ul class='nested'>
+<li><button class='node level3 leaf'>Аккаунт (изменить/удалить)</button></li>
+<li><button class='node level3 leaf'>Массовый взлом пользователей</button></li>
+<li><button class='node level3 leaf'>Подозрение на взлом аккаунта</button></li>
+<li><button class='node level3 leaf'>Помощь в оформлении заказа</button></li>
+<li><button class='node level3 leaf'>Проблема с сайтом или приложением</button></li>
+<li><button class='node level3 leaf'>Проблема со входом в аккаунт</button></li>
+<li><button class='node level3 leaf'>Управление историей заказов</button></li>
+</ul>
+</li>
+<li>
+<button class='node level2 has-children'>Проблема с курьером</button>
+<ul class='nested'>
+<li><button class='node level3 leaf'>Грубое нарушение правил сервиса</button></li>
+<li><button class='node level3 leaf'>Мелкое нарушение правил сервиса</button></li>
+<li><button class='node level3 leaf'>Не передал заказ в руки</button></li>
+<li><button class='node level3 leaf'>Неопрятный курьер</button></li>
+<li><button class='node level3 leaf'>Нет сдачи или неправильно рассчитался с клиентом</button></li>
+<li><button class='node level3 leaf'>Просит чаевые</button></li>
+<li><button class='node level3 leaf'>Сообщает о плохом самочувствии курьера</button></li>
+<li><button class='node level3 leaf'>Языковой барьер с курьером</button></li>
+</ul>
+</li>
+<li>
+<button class='node level2 has-children'>Промокоды</button>
+<ul class='nested'>
+<li><button class='node level3 leaf'>Доступные промокоды</button></li>
+<li><button class='node level3 leaf'>Как применить промокод?</button></li>
+<li><button class='node level3 leaf'>Не применился промокод</button></li>
+</ul>
+</li>
+<li>
+<button class='node level2 has-children'>Самовывоз</button>
+<ul class='nested'>
+<li><button class='node level3 leaf'>Долгое ожидание в ресторане</button></li>
+<li><button class='node level3 leaf'>Не может найти ресторан</button></li>
+<li><button class='node level3 leaf'>Опаздывает в ресторан</button></li>
+<li><button class='node level3 leaf'>Ресторан закрыт</button></li>
+</ul>
+</li>
+<li>
+<button class='node level2 has-children'>Спам</button>
+<ul class='nested'>
+<li><button class='node level3 leaf'>Спам</button></li>
+</ul>
+</li>
+<li>
+<button class='node level2 has-children'>Ургент</button>
+<ul class='nested'>
+<li><button class='node level3 leaf'>Авторизовался в чужом аккаунте</button></li>
+<li><button class='node level3 leaf'>Взлом в приложении</button></li>
+<li><button class='node level3 leaf'>Вопросы про утечку данных</button></li>
+<li><button class='node level3 leaf'>Другое нарушение закона страны</button></li>
+<li><button class='node level3 leaf'>Заблокирован за &quot;Некорректное общение с курьером&quot;</button></li>
+<li><button class='node level3 leaf'>Клиент уточняет утекли ли его данные</button></li>
+<li><button class='node level3 leaf'>Кража</button></li>
+<li><button class='node level3 leaf'>Курьер в состоянии алкогольного / наркотического опьянения</button></li>
+<li><button class='node level3 leaf'>Массовое отравление</button></li>
+<li><button class='node level3 leaf'>Массовое отравление Ultima</button></li>
+<li><button class='node level3 leaf'>Нарушение ПДД и ДТП</button></li>
+<li><button class='node level3 leaf'>Нарушение ПДД курьерами партнёров</button></li>
+<li><button class='node level3 leaf'>Нарушение общественного порядка</button></li>
+<li><button class='node level3 leaf'>Опасный предмет в заказе</button></li>
+<li><button class='node level3 leaf'>Ошибочное списание / Блокировка средств</button></li>
+<li><button class='node level3 leaf'>Пищевое отравление</button></li>
+<li><button class='node level3 leaf'>Пищевое отравление Ultima</button></li>
+<li><button class='node level3 leaf'>Подозрение на мошенничество</button></li>
+<li><button class='node level3 leaf'>Смерть курьера партнёра</button></li>
+<li><button class='node level3 leaf'>Смерть участника</button></li>
+<li><button class='node level3 leaf'>Страхование клиентов</button></li>
+<li><button class='node level3 leaf'>Технический сбой</button></li>
+<li><button class='node level3 leaf'>Угроза обращения в гос. органы, СМИ и соцсети</button></li>
+<li><button class='node level3 leaf'>Угрозы преследованием и разглашением персональной информации</button></li>
+<li><button class='node level3 leaf'>Членовредительство</button></li>
+<li><button class='node level3 leaf'>Членовредительство и домогательство</button></li>
+</ul>
+</li>
+<li>
+<button class='node level2 has-children'>Фрод</button>
+<ul class='nested'>
+<li><button class='node level3 leaf'>Фрод</button></li>
+</ul>
+</li>
+<li>
+<button class='node level2 has-children'>Эскалация</button>
+<ul class='nested'>
+<li><button class='node level3 leaf'>Другие сервисы</button></li>
+<li><button class='node level3 leaf'>Маркет</button></li>
+<li><button class='node level3 leaf'>Партнерская поддержка</button></li>
+<li><button class='node level3 leaf'>Плюс</button></li>
+<li><button class='node level3 leaf'>Такси</button></li>
+</ul>
+</li>
+</ul>
+
+</li>
+<li>
+<button class='node level1 has-children'>Ритейл</button>
+<ul class='nested'>
+<li>
+<button class='node level2 has-children'>Изменение активного заказа</button>
+<ul class='nested'>
+<li><button class='node level3 leaf'>Вопросы по изменению заказа</button></li>
+<li><button class='node level3 leaf'>Добавить / Изменить комментарий к заказу</button></li>
+<li><button class='node level3 leaf'>Добавить / удалить позиции</button></li>
+<li><button class='node level3 leaf'>Добавить/Изменить сумму, с которой нужна сдача</button></li>
+<li><button class='node level3 leaf'>Изменить адрес</button></li>
+<li><button class='node level3 leaf'>Изменить время доставки</button></li>
+<li><button class='node level3 leaf'>Изменить способ оплаты</button></li>
+<li><button class='node level3 leaf'>Не согласовали изменения</button></li>
+</ul>
+</li>
+<li>
+<button class='node level2 has-children'>Качество еды</button>
+<ul class='nested'>
+<li><button class='node level3 leaf'>Возврат непродовольственных товаров</button></li>
+<li><button class='node level3 leaf'>Заказ повреждён</button></li>
+<li><button class='node level3 leaf'>Инородный предмет в еде</button></li>
+<li><button class='node level3 leaf'>Истёк срок годности</button></li>
+<li><button class='node level3 leaf'>Не удовлетворен качеством позиции</button></li>
+<li><button class='node level3 leaf'>Не удовлетворен температурой</button></li>
+<li><button class='node level3 leaf'>Не удовлетворён вкусом или порцией</button></li>
+<li><button class='node level3 leaf'>Пищевое отравление</button></li>
+<li><button class='node level3 leaf'>Позиция испорчена</button></li>
+</ul>
+</li>
+<li>
+<button class='node level2 has-children'>Маркетплейс</button>
+<ul class='nested'>
+<li><button class='node level3 leaf'>Доставлен с опозданием</button></li>
+<li><button class='node level3 leaf'>Заказ на время доставили раньше</button></li>
+<li><button class='node level3 leaf'>Клиент не получил заказ</button></li>
+<li><button class='node level3 leaf'>Мой заказ принят/оформлен?</button></li>
+<li><button class='node level3 leaf'>Нет опоздания на этапе доставки курьером</button></li>
+<li><button class='node level3 leaf'>Нет опоздания на этапе подтверждения</button></li>
+<li><button class='node level3 leaf'>Нет опоздания на этапе приготовления</button></li>
+<li><button class='node level3 leaf'>Опоздание на этапе доставки курьером</button></li>
+<li><button class='node level3 leaf'>Опоздание на этапе подтверждения</button></li>
+<li><button class='node level3 leaf'>Опоздание на этапе приготовления</button></li>
+<li><button class='node level3 leaf'>Почему отменили заказ?</button></li>
+</ul>
+</li>
+<li>
+<button class='node level2 has-children'>Наша доставка</button>
+<ul class='nested'>
+<li><button class='node level3 leaf'>Доставлен с опозданием</button></li>
+<li><button class='node level3 leaf'>Заказ на время доставили раньше</button></li>
+<li><button class='node level3 leaf'>Клиент не получил заказ</button></li>
+<li><button class='node level3 leaf'>Мой заказ принят/оформлен?</button></li>
+<li><button class='node level3 leaf'>Нет опоздания на этапе доставки курьером</button></li>
+<li><button class='node level3 leaf'>Нет опоздания на этапе подтверждения</button></li>
+<li><button class='node level3 leaf'>Нет опоздания на этапе приготовления</button></li>
+<li><button class='node level3 leaf'>Опоздание на этапе доставки курьером</button></li>
+<li><button class='node level3 leaf'>Опоздание на этапе подтверждения</button></li>
+<li><button class='node level3 leaf'>Опоздание на этапе приготовления</button></li>
+<li><button class='node level3 leaf'>Почему отменили заказ?</button></li>
+</ul>
+</li>
+<li>
+<button class='node level2 has-children'>Общие вопросы</button>
+<ul class='nested'>
+<li><button class='node level3 leaf'>Благодарность</button></li>
+<li><button class='node level3 leaf'>Благодарность агенту</button></li>
+<li><button class='node level3 leaf'>Вопрос уже решен</button></li>
+<li><button class='node level3 leaf'>Вопросы по акциям</button></li>
+<li><button class='node level3 leaf'>Вопросы по сервису</button></li>
+<li><button class='node level3 leaf'>Вопросы по сотрудничеству</button></li>
+<li><button class='node level3 leaf'>Вопросы про Яндекс.Плюс</button></li>
+<li><button class='node level3 leaf'>Дублирующее обращение</button></li>
+<li><button class='node level3 leaf'>Жалоба</button></li>
+<li><button class='node level3 leaf'>Жалоба на оператора</button></li>
+<li><button class='node level3 leaf'>Жалоба на робоколл</button></li>
+<li><button class='node level3 leaf'>Обращается по вопросам Яндекс.Такси</button></li>
+<li><button class='node level3 leaf'>Стоимость доставки</button></li>
+<li><button class='node level3 leaf'>Трудоустройство</button></li>
+</ul>
+</li>
+<li>
+<button class='node level2 has-children'>Оплата</button>
+<ul class='nested'>
+<li><button class='node level3 leaf'>Вопрос по списаниям</button></li>
+<li><button class='node level3 leaf'>Запрос чека</button></li>
+<li><button class='node level3 leaf'>Не прошла оплата заказа</button></li>
+</ul>
+</li>
+<li>
+<button class='node level2 has-children'>Отмена заказа</button>
+<ul class='nested'>
+<li><button class='node level3 leaf'>Заказал в другой службе доставки</button></li>
+<li><button class='node level3 leaf'>Заказал в другом магазине</button></li>
+<li><button class='node level3 leaf'>Курьер отказался от заказа</button></li>
+<li><button class='node level3 leaf'>Не сможет принять заказ</button></li>
+<li><button class='node level3 leaf'>Отмена из-за опоздания</button></li>
+<li><button class='node level3 leaf'>Отсутствует товар</button></li>
+<li><button class='node level3 leaf'>Передумал заказывать</button></li>
+<li><button class='node level3 leaf'>Таймаут оплаты</button></li>
+<li><button class='node level3 leaf'>Указан неверный адрес</button></li>
+</ul>
+</li>
+<li>
+<button class='node level2 has-children'>Получил неверный заказ</button>
+<ul class='nested'>
+<li><button class='node level3 leaf'>Заказ доставлен без дополнительных опций</button></li>
+<li><button class='node level3 leaf'>Заказ полностью неверный</button></li>
+<li><button class='node level3 leaf'>Неверный товар</button></li>
+<li><button class='node level3 leaf'>Отсутствуют соус / специи</button></li>
+<li><button class='node level3 leaf'>Отсутствующая позиция</button></li>
+<li><button class='node level3 leaf'>Ресторан не соблюдает условия акции</button></li>
+<li><button class='node level3 leaf'>Товар не соответствует описанию</button></li>
+</ul>
+</li>
+<li>
+<button class='node level2 has-children'>Промокоды</button>
+<ul class='nested'>
+<li><button class='node level3 leaf'>Доступные промокоды</button></li>
+<li><button class='node level3 leaf'>Как применить промокод?</button></li>
+<li><button class='node level3 leaf'>Не применился промокод</button></li>
+</ul>
+</li>
+</ul>
+
+</li>
+<li>
+<button class='node level1 has-children'>Курьеры</button>
+<ul class='nested'>
+<li>
+<button class='node level2 has-children'>Анкета курьера</button>
+<ul class='nested'>
+<li><button class='node level3 leaf'>Изменить данные ТГ</button></li>
+<li><button class='node level3 leaf'>Изменить данные в профиле</button></li>
+<li><button class='node level3 leaf'>Изменить номер телефона</button></li>
+<li><button class='node level3 leaf'>Изменить реквизиты счёта</button></li>
+<li><button class='node level3 leaf'>Изменить эл. почту</button></li>
+</ul>
+</li>
+<li>
+<button class='node level2 has-children'>Большой по объёму/тяжелый заказ</button>
+<ul class='nested'>
+<li><button class='node level3 leaf'>Нерелевантно объемный/тяжелый заказ</button></li>
+<li><button class='node level3 leaf'>Объемный заказ, вызов такси</button></li>
+<li><button class='node level3 leaf'>Объемный заказ, информация о такси</button></li>
+<li><button class='node level3 leaf'>Пауза после доставки объемного/тяжелого заказа</button></li>
+<li><button class='node level3 leaf'>Тяжелый заказ</button></li>
+</ul>
+</li>
+<li>
+<button class='node level2 has-children'>В ресторане</button>
+<ul class='nested'>
+<li><button class='node level3 leaf'>В ресторане нет позиции или нужна замена</button></li>
+<li><button class='node level3 leaf'>Выдали заказ в поврежденном боксе</button></li>
+<li><button class='node level3 leaf'>Код подтверждения</button></li>
+<li><button class='node level3 leaf'>Нерелевантное долгое ожидание в ресторане или магазине</button></li>
+<li><button class='node level3 leaf'>Релевантное долгое ожидание заказа в ресторане или магазине</button></li>
+<li><button class='node level3 leaf'>Ресторан или магазин не могут приготовить заказ</button></li>
+<li><button class='node level3 leaf'>Ресторан проставил статус раньше времени</button></li>
+</ul>
+</li>
+<li>
+<button class='node level2 has-children'>В ресторане технические проблемы</button>
+<ul class='nested'>
+<li><button class='node level3 leaf'>Заказ не поступил в ресторан</button></li>
+<li><button class='node level3 leaf'>У сборщика не проходит оплата</button></li>
+<li><button class='node level3 leaf'>Форс-мажор в ресторане</button></li>
+</ul>
+</li>
+<li>
+<button class='node level2 has-children'>Вопросы по слотам</button>
+<ul class='nested'>
+<li><button class='node level3 leaf'>Взять паузу</button></li>
+<li><button class='node level3 leaf'>Вопросы по ограничению слота</button></li>
+<li><button class='node level3 leaf'>Другие вопросы по слотам</button></li>
+<li><button class='node level3 leaf'>Локация и точки старта</button></li>
+<li><button class='node level3 leaf'>Начало слота</button></li>
+<li><button class='node level3 leaf'>Опаздывает на слот</button></li>
+<li><button class='node level3 leaf'>Преимущества/минусы видов слотов</button></li>
+<li><button class='node level3 leaf'>Проблема со слотом</button></li>
+<li><button class='node level3 leaf'>Проблемы с выбором слотов</button></li>
+<li><button class='node level3 leaf'>Просит поставить/закончить слот</button></li>
+<li><button class='node level3 leaf'>Просьба продлить или сократить слот</button></li>
+<li><button class='node level3 leaf'>Слот слетел</button></li>
+</ul>
+</li>
+<li>
+<button class='node level2 has-children'>Вопросы про денежные бонусы</button>
+<ul class='nested'>
+<li><button class='node level3 leaf'>Механика начисления бонусов и подсчёта</button></li>
+<li><button class='node level3 leaf'>Персональная цель</button></li>
+<li><button class='node level3 leaf'>Проблема с отображением бонуса в приложении</button></li>
+<li><button class='node level3 leaf'>Промокод на еду/такси</button></li>
+</ul>
+</li>
+<li>
+<button class='node level2 has-children'>Жалоба курьера</button>
+<ul class='nested'>
+<li><button class='node level3 leaf'>Жалоба на Хабы или КС</button></li>
+<li><button class='node level3 leaf'>Жалоба на заказ</button></li>
+<li><button class='node level3 leaf'>Жалоба на клиента</button></li>
+<li><button class='node level3 leaf'>Жалоба на курьера</button></li>
+<li><button class='node level3 leaf'>Жалоба на отсутствие заказов (для статуса «активен»)</button></li>
+<li><button class='node level3 leaf'>Жалоба на поддержку</button></li>
+<li><button class='node level3 leaf'>Жалоба на расстояние до клиента</button></li>
+<li><button class='node level3 leaf'>Жалоба на расстояние до ресторана</button></li>
+<li><button class='node level3 leaf'>Жалоба на ресторан</button></li>
+<li><button class='node level3 leaf'>Жалоба на сервис</button></li>
+<li><button class='node level3 leaf'>Жалоба на супервайзера</button></li>
+<li><button class='node level3 leaf'>Жалоба на таймер</button></li>
+</ul>
+</li>
+<li>
+<button class='node level2 has-children'>Клиент не выходит на связь</button>
+<ul class='nested'>
+<li><button class='node level3 leaf'>Дали инструкцию</button></li>
+<li><button class='node level3 leaf'>Позвонили клиенту сами</button></li>
+<li><button class='node level3 leaf'>Робоколл в работе</button></li>
+</ul>
+</li>
+<li>
+<button class='node level2 has-children'>Кнопка SOS</button>
+<ul class='nested'>
+<li><button class='node level3 leaf'>Нерелевантная экстренная ситуация</button></li>
+<li><button class='node level3 leaf'>Экстренная ситуация</button></li>
+</ul>
+</li>
+<li>
+<button class='node level2 has-children'>Корректировки</button>
+<ul class='nested'>
+<li><button class='node level3 leaf'>Не согласен/оспорить корректировку</button></li>
+<li><button class='node level3 leaf'>Общие вопросы по корректировке вознаграждения</button></li>
+<li><button class='node level3 leaf'>Уточняет причину корректировки</button></li>
+</ul>
+</li>
+<li>
+<button class='node level2 has-children'>На пути в ресторан</button>
+<ul class='nested'>
+<li><button class='node level3 leaf'>Не может найти ресторан или магазин</button></li>
+<li><button class='node level3 leaf'>Не может попасть в ресторан или магазин: другая причина</button></li>
+<li><button class='node level3 leaf'>Нерелевантно просит переназначить из-за патента</button></li>
+<li><button class='node level3 leaf'>Релевантно просит переназначить из-за патента</button></li>
+<li><button class='node level3 leaf'>Ресторан или магазин закрыт</button></li>
+</ul>
+</li>
+<li>
+<button class='node level2 has-children'>На пути к клиенту</button>
+<ul class='nested'>
+<li><button class='node level3 leaf'>Возвратная логистика</button></li>
+<li><button class='node level3 leaf'>Клиент изменил адрес доставки</button></li>
+<li><button class='node level3 leaf'>Клиент изменил время доставки</button></li>
+<li><button class='node level3 leaf'>Курьер забрал не свой заказ мой заказ забрал другой курьер</button></li>
+<li><button class='node level3 leaf'>Не может найти клиента</button></li>
+<li><button class='node level3 leaf'>Невозможно попасть к клиенту</button></li>
+<li><button class='node level3 leaf'>Опаздывает к клиенту</button></li>
+<li><button class='node level3 leaf'>Повредил заказ</button></li>
+<li><button class='node level3 leaf'>Ресторан или магазин отдали неверный заказ</button></li>
+<li><button class='node level3 leaf'>Уточняет комментарий к заказу</button></li>
+</ul>
+</li>
+<li>
+<button class='node level2 has-children'>Не озвучил свой вопрос</button>
+<ul class='nested'>
+<li><button class='node level3 leaf'>Не озвучил свой вопрос</button></li>
+<li><button class='node level3 leaf'>Нет причины</button></li>
+<li><button class='node level3 leaf'>Сброс звонка</button></li>
+</ul>
+</li>
+<li>
+<button class='node level2 has-children'>Не пришла выплата</button>
+<ul class='nested'>
+<li><button class='node level3 leaf'>Не пришла выплата ежедневная</button></li>
+<li><button class='node level3 leaf'>Не пришла выплата еженедельная</button></li>
+<li><button class='node level3 leaf'>Не пришла выплата за коэффициенты</button></li>
+<li><button class='node level3 leaf'>Не пришла выплата, статус &quot;Потерян&quot;</button></li>
+<li><button class='node level3 leaf'>Не пришёл бонус/некорректный бонус за &quot;Пригласи новичка&quot;</button></li>
+</ul>
+</li>
+<li>
+<button class='node level2 has-children'>Нерелевантно проблема со статусом</button>
+<ul class='nested'>
+<li><button class='node level3 leaf'>Другая причина</button></li>
+<li><button class='node level3 leaf'>Забыл проставить статус</button></li>
+</ul>
+</li>
+<li>
+<button class='node level2 has-children'>Общие вопросы по оплате</button>
+<ul class='nested'>
+<li><button class='node level3 leaf'>Вопросы по компенсациям</button></li>
+<li><button class='node level3 leaf'>Вопросы по минималке</button></li>
+<li><button class='node level3 leaf'>Вопросы по оплате заказа/расстояния</button></li>
+<li><button class='node level3 leaf'>Вопросы по отчёту по качеству</button></li>
+<li><button class='node level3 leaf'>Вопросы про чаевые</button></li>
+<li><button class='node level3 leaf'>Коэффициенты</button></li>
+<li><button class='node level3 leaf'>Не поступил отчет</button></li>
+<li><button class='node level3 leaf'>Не согласен с выплатой</button></li>
+<li><button class='node level3 leaf'>Не согласен с решением жалобы</button></li>
+<li><button class='node level3 leaf'>Некорректный отчет</button></li>
+<li><button class='node level3 leaf'>Просит рассмотреть жалобу повторно</button></li>
+<li><button class='node level3 leaf'>Раздел &quot;Доход&quot;</button></li>
+<li><button class='node level3 leaf'>Рейтинг курьера</button></li>
+<li><button class='node level3 leaf'>Состав отчета</button></li>
+<li><button class='node level3 leaf'>Тарифы по типу передвижения</button></li>
+<li><button class='node level3 leaf'>Уточняет статус жалобы</button></li>
+</ul>
+</li>
+<li>
+<button class='node level2 has-children'>Общие вопросы по сотрудничеству</button>
+<ul class='nested'>
+<li><button class='node level3 leaf'>Автопринятие заказа</button></li>
+<li><button class='node level3 leaf'>Вопросы по трудоустройству</button></li>
+<li><button class='node level3 leaf'>Информация о контактах Яндекс Еды</button></li>
+<li><button class='node level3 leaf'>Информация по КС</button></li>
+<li><button class='node level3 leaf'>Просит добавить в чат &quot;Общаемся&quot;/ссылку на новостной канал</button></li>
+<li><button class='node level3 leaf'>Слабослышащий курьер</button></li>
+<li><button class='node level3 leaf'>Смена типа передвижения</button></li>
+<li><button class='node level3 leaf'>Смена формы занятости</button></li>
+</ul>
+</li>
+<li>
+<button class='node level2 has-children'>Просит переназначить заказ</button>
+<ul class='nested'>
+<li><button class='node level3 leaf'>Переназначить, заказ после слота/во время паузы</button></li>
+<li><button class='node level3 leaf'>Переназначить, отказ от сотрудничества с рестораном</button></li>
+<li><button class='node level3 leaf'>Переназначить, преграда на дороге/пробки</button></li>
+<li><button class='node level3 leaf'>Переназначить, причина нерелевантна</button></li>
+</ul>
+</li>
+<li>
+<button class='node level2 has-children'>Релевантно проблема со статусом</button>
+<ul class='nested'>
+<li><button class='node level3 leaf'>Баг ПРО</button></li>
+<li><button class='node level3 leaf'>Другая причина</button></li>
+<li><button class='node level3 leaf'>Передал в другой точке (клиент изменил адрес)</button></li>
+<li><button class='node level3 leaf'>Проблема с блютуз</button></li>
+<li><button class='node level3 leaf'>Проблема с геолокацией</button></li>
+<li><button class='node level3 leaf'>Проблема с мобильным интернетом</button></li>
+<li><button class='node level3 leaf'>Разрядился телефон</button></li>
+</ul>
+</li>
+<li>
+<button class='node level2 has-children'>Сотрудничество</button>
+<ul class='nested'>
+<li><button class='node level3 leaf'>Благодарность от курьера</button></li>
+<li><button class='node level3 leaf'>Вопросы по ачивкам</button></li>
+<li><button class='node level3 leaf'>Вопросы про не денежные бонусы</button></li>
+<li><button class='node level3 leaf'>Вопросы про самокаты/вело</button></li>
+<li><button class='node level3 leaf'>Медицинские книжки</button></li>
+<li><button class='node level3 leaf'>Не получил справку</button></li>
+<li><button class='node level3 leaf'>Нет или повредил форму/сумку</button></li>
+<li><button class='node level3 leaf'>Оскорбительное поведение курьера</button></li>
+<li><button class='node level3 leaf'>Патент</button></li>
+<li><button class='node level3 leaf'>Прекращение сотрудничества, отпуск, больничный</button></li>
+<li><button class='node level3 leaf'>Пригласи новичка</button></li>
+<li><button class='node level3 leaf'>Приоритет</button></li>
+<li><button class='node level3 leaf'>Такси домой</button></li>
+<li><button class='node level3 leaf'>Фиксированный доход</button></li>
+<li><button class='node level3 leaf'>Фотоконтроль</button></li>
+</ul>
+</li>
+<li>
+<button class='node level2 has-children'>Спам</button>
+<ul class='nested'>
+<li><button class='node level3 leaf'>Спам</button></li>
+</ul>
+</li>
+<li>
+<button class='node level2 has-children'>Страхование</button>
+<ul class='nested'>
+<li><button class='node level3 leaf'>Общие вопросы Болезнь</button></li>
+<li><button class='node level3 leaf'>Общие вопросы НС</button></li>
+<li><button class='node level3 leaf'>Страховой случай</button></li>
+<li><button class='node level3 leaf'>Травмы нет, повреждено имущество</button></li>
+</ul>
+</li>
+<li>
+<button class='node level2 has-children'>Технические проблемы</button>
+<ul class='nested'>
+<li><button class='node level3 leaf'>Баг в приложении</button></li>
+<li><button class='node level3 leaf'>Проблема с отображением заказа</button></li>
+<li><button class='node level3 leaf'>Проблема с такси</button></li>
+<li><button class='node level3 leaf'>Технический сбой на сервисе</button></li>
+<li><button class='node level3 leaf'>Уточняет статус заказа</button></li>
+</ul>
+</li>
+<li>
+<button class='node level2 has-children'>У клиента</button>
+<ul class='nested'>
+<li><button class='node level3 leaf'>Клиент отказывается забирать заказ</button></li>
+<li><button class='node level3 leaf'>Оставить у двери</button></li>
+<li><button class='node level3 leaf'>Отдал заказ не тому клиенту</button></li>
+</ul>
+</li>
+<li>
+<button class='node level2 has-children'>Ургент</button>
+<ul class='nested'>
+<li><button class='node level3 leaf'>ДТП с участием курьера партнера</button></li>
+<li><button class='node level3 leaf'>Запрос прессы или гос.органов</button></li>
+<li><button class='node level3 leaf'>Кража</button></li>
+<li><button class='node level3 leaf'>Курьер в нарко/алко опьянении</button></li>
+<li><button class='node level3 leaf'>Мелкое хулиганство и вандализм</button></li>
+<li><button class='node level3 leaf'>Смерть курьера</button></li>
+<li><button class='node level3 leaf'>Сообщение о грубом обращении к курьеру</button></li>
+<li><button class='node level3 leaf'>Угрожает судом, гос. органами или соц. сетями</button></li>
+<li><button class='node level3 leaf'>Угрозы преследованием и разглашением персональной информации</button></li>
+<li><button class='node level3 leaf'>Физическое насилие (драка, нападение)</button></li>
+<li><button class='node level3 leaf'>Членовредительство</button></li>
+</ul>
+</li>
+<li>
+<button class='node level2 has-children'>Форс-мажор на слоте</button>
+<ul class='nested'>
+<li><button class='node level3 leaf'>Форс-мажор СО</button></li>
+<li><button class='node level3 leaf'>Форс-мажор здоровье</button></li>
+<li><button class='node level3 leaf'>Форс-мажор неуважительная причина</button></li>
+<li><button class='node level3 leaf'>Форс-мажор полиция/лифт</button></li>
+<li><button class='node level3 leaf'>Форс-мажор телефон</button></li>
+<li><button class='node level3 leaf'>Форс-мажор транспорт</button></li>
+<li><button class='node level3 leaf'>Форс-мажор форма/сумка</button></li>
+</ul>
+</li>
+<li>
+<button class='node level2 has-children'>Форс-мажор не на слоте</button>
+<ul class='nested'>
+<li><button class='node level3 leaf'>Форс-мажор СО</button></li>
+<li><button class='node level3 leaf'>Форс-мажор здоровье</button></li>
+<li><button class='node level3 leaf'>Форс-мажор неуважительная причина</button></li>
+<li><button class='node level3 leaf'>Форс-мажор полиция/лифт</button></li>
+<li><button class='node level3 leaf'>Форс-мажор телефон</button></li>
+<li><button class='node level3 leaf'>Форс-мажор транспорт</button></li>
+<li><button class='node level3 leaf'>Форс-мажор форма/сумка</button></li>
+</ul>
+</li>
+<li>
+<button class='node level2 has-children'>Яндекс Про</button>
+<ul class='nested'>
+<li><button class='node level3 leaf'>Вопросы по карте Surge</button></li>
+<li><button class='node level3 leaf'>Навигация и карты</button></li>
+<li><button class='node level3 leaf'>Настройка профиля</button></li>
+<li><button class='node level3 leaf'>Общие вопросы по приложению</button></li>
+<li><button class='node level3 leaf'>Проблемы с доступом</button></li>
+</ul>
+</li>
+</ul>
+
+</li>
+<li>
+<button class='node level1 has-children'>Партнеры</button>
+<ul class='nested'>
+<li>
+<button class='node level2 has-children'>Picker App</button>
+<ul class='nested'>
+<li><button class='node level3 leaf'>Включение магазина</button></li>
+<li><button class='node level3 leaf'>График работы</button></li>
+<li><button class='node level3 leaf'>Зона доставки</button></li>
+<li><button class='node level3 leaf'>Каталог (ассортимент/меню)</button></li>
+<li><button class='node level3 leaf'>Общие вопросы по сборке</button></li>
+<li><button class='node level3 leaf'>Отключение магазина</button></li>
+<li><button class='node level3 leaf'>Технические проблемы</button></li>
+</ul>
+</li>
+<li>
+<button class='node level2 has-children'>Ultima</button>
+<ul class='nested'>
+<li><button class='node level3 leaf'>Общие вопросы</button></li>
+<li><button class='node level3 leaf'>Посуда / упаковка</button></li>
+<li><button class='node level3 leaf'>Промо-материалы</button></li>
+</ul>
+</li>
+<li>
+<button class='node level2 has-children'>Аккаунт и реквизиты</button>
+<ul class='nested'>
+<li><button class='node level3 leaf'>Анкетные данные</button></li>
+<li><button class='node level3 leaf'>Бухгалтерская информация</button></li>
+<li><button class='node level3 leaf'>Время готовки</button></li>
+<li><button class='node level3 leaf'>Время доставки сервиса</button></li>
+<li><button class='node level3 leaf'>Запрос логина/пароля</button></li>
+<li><button class='node level3 leaf'>Зона доставки</button></li>
+</ul>
+</li>
+<li>
+<button class='node level2 has-children'>Активный заказ</button>
+<ul class='nested'>
+<li><button class='node level3 leaf'>Большой заказ</button></li>
+<li><button class='node level3 leaf'>Доставка Нет связи с клиентом</button></li>
+<li><button class='node level3 leaf'>Заказ будет передан с опозданием</button></li>
+<li><button class='node level3 leaf'>Клиент отказывается забирать заказ</button></li>
+<li><button class='node level3 leaf'>Курьер не назначен</button></li>
+<li><button class='node level3 leaf'>Не приехал курьер/Не могут найти курьера</button></li>
+<li><button class='node level3 leaf'>Не удовлетворен курьером</button></li>
+<li><button class='node level3 leaf'>Обращение по заказу БК Логист</button></li>
+<li><button class='node level3 leaf'>Отдали неверный заказ</button></li>
+<li><button class='node level3 leaf'>Отмена заказа</button></li>
+<li><button class='node level3 leaf'>Передача заказа курьеру ПРО</button></li>
+<li><button class='node level3 leaf'>Позиция отсутствует и замена есть</button></li>
+<li><button class='node level3 leaf'>Позиция отсутствует или нет замены</button></li>
+<li><button class='node level3 leaf'>Почему отменили заказ?</button></li>
+<li><button class='node level3 leaf'>Проблема безопасности с курьером</button></li>
+<li><button class='node level3 leaf'>Самовывоз Нет связи с клиентом</button></li>
+<li><button class='node level3 leaf'>Слабослышащий клиент</button></li>
+<li><button class='node level3 leaf'>Слабослышащий курьер</button></li>
+<li><button class='node level3 leaf'>Статус заказа</button></li>
+<li><button class='node level3 leaf'>Уточнение адреса доставки</button></li>
+<li><button class='node level3 leaf'>Уточнение комментария по заказу</button></li>
+<li><button class='node level3 leaf'>Эскалация переготовки</button></li>
+</ul>
+</li>
+<li>
+<button class='node level2 has-children'>Другое</button>
+<ul class='nested'>
+<li><button class='node level3 leaf'>Вопрос по приложению Вендор App</button></li>
+<li><button class='node level3 leaf'>Вопрос по рассылке</button></li>
+<li><button class='node level3 leaf'>Вопрос уже решен</button></li>
+<li><button class='node level3 leaf'>Вопросы по роверам</button></li>
+<li><button class='node level3 leaf'>Идеи по улучшению работы</button></li>
+<li><button class='node level3 leaf'>Кейтеринг</button></li>
+<li><button class='node level3 leaf'>Нет подходящей тематики</button></li>
+<li><button class='node level3 leaf'>Посуда</button></li>
+<li><button class='node level3 leaf'>Создание купона для контента</button></li>
+<li><button class='node level3 leaf'>Фотосессии</button></li>
+<li><button class='node level3 leaf'>Чек и QR оплата</button></li>
+</ul>
+</li>
+<li>
+<button class='node level2 has-children'>Меню</button>
+<ul class='nested'>
+<li><button class='node level3 leaf'>Позиции в меню</button></li>
+<li><button class='node level3 leaf'>Фото в меню</button></li>
+</ul>
+</li>
+<li>
+<button class='node level2 has-children'>Не озвучил свой вопрос</button>
+<ul class='nested'>
+<li><button class='node level3 leaf'>Не озвучил свой вопрос</button></li>
+</ul>
+</li>
+<li>
+<button class='node level2 has-children'>Отзывы и оценки за заказ</button>
+<ul class='nested'>
+<li><button class='node level3 leaf'>Не согласен с отменой заказа</button></li>
+<li><button class='node level3 leaf'>Не согласен с оценкой за заказ</button></li>
+<li><button class='node level3 leaf'>Подробности по оценке клиента</button></li>
+</ul>
+</li>
+<li>
+<button class='node level2 has-children'>Продвижение и рост</button>
+<ul class='nested'>
+<li><button class='node level3 leaf'>Акции и подборки</button></li>
+<li><button class='node level3 leaf'>Продвижение</button></li>
+<li><button class='node level3 leaf'>Софинансирование</button></li>
+<li><button class='node level3 leaf'>Умная цена</button></li>
+</ul>
+</li>
+<li>
+<button class='node level2 has-children'>Работа поддержки Еды</button>
+<ul class='nested'>
+<li><button class='node level3 leaf'>Благодарность оператору</button></li>
+<li><button class='node level3 leaf'>Жалоба на оператора</button></li>
+<li><button class='node level3 leaf'>Жалоба на сервис</button></li>
+</ul>
+</li>
+<li>
+<button class='node level2 has-children'>Рестораны / Ритейл</button>
+<ul class='nested'>
+<li><button class='node level3 leaf'>Включение самовывоза</button></li>
+<li><button class='node level3 leaf'>Вопросы по действующему договору</button></li>
+<li><button class='node level3 leaf'>Вопросы по сотрудничеству</button></li>
+<li><button class='node level3 leaf'>Изменение времени работы</button></li>
+<li><button class='node level3 leaf'>Отключение / включение точки</button></li>
+<li><button class='node level3 leaf'>Отключение самовывоза</button></li>
+<li><button class='node level3 leaf'>Отраслевая комиссия</button></li>
+<li><button class='node level3 leaf'>Подключение к платформе</button></li>
+<li><button class='node level3 leaf'>Подписка для бизнеса Бизнес</button></li>
+<li><button class='node level3 leaf'>Подписка для бизнеса Стандарт</button></li>
+<li><button class='node level3 leaf'>Прекращение сотрудничества</button></li>
+<li><button class='node level3 leaf'>Проблемы при подключении</button></li>
+</ul>
+</li>
+<li>
+<button class='node level2 has-children'>Статистика</button>
+<ul class='nested'>
+<li><button class='node level3 leaf'>Индекс видимости</button></li>
+<li><button class='node level3 leaf'>Индекс качества</button></li>
+<li><button class='node level3 leaf'>Общие вопросы по рейтингу</button></li>
+<li><button class='node level3 leaf'>Общие вопросы по статистике</button></li>
+</ul>
+</li>
+<li>
+<button class='node level2 has-children'>Техническая проблема</button>
+<ul class='nested'>
+<li><button class='node level3 leaf'>Вендорка/Приложение</button></li>
+<li><button class='node level3 leaf'>Интеграция</button></li>
+<li><button class='node level3 leaf'>Подключение к интернету</button></li>
+</ul>
+</li>
+<li>
+<button class='node level2 has-children'>Финансовые вопросы</button>
+<ul class='nested'>
+<li><button class='node level3 leaf'>Вопрос по удержанию</button></li>
+<li><button class='node level3 leaf'>Оплата заказов</button></li>
+<li><button class='node level3 leaf'>Финансовые отчёты</button></li>
+<li><button class='node level3 leaf'>Электронный документооборот</button></li>
+</ul>
+</li>
+<li>
+<button class='node level2 has-children'>Фрод</button>
+<ul class='nested'>
+<li><button class='node level3 leaf'>Клиент</button></li>
+<li><button class='node level3 leaf'>Курьер</button></li>
+<li><button class='node level3 leaf'>Ресторан / Магазин</button></li>
+</ul>
+</li>
+</ul>
+
+</li>
+</ul>
+
+
+    <p class="note">Нажми на любую категорию, чтобы раскрыть/скрыть вложенные темы.</p>
+  </div>
+
+<script>
+// Attach toggle behavior to buttons with children
+document.querySelectorAll('.has-children').forEach(btn => {
+  btn.addEventListener('click', function(e) {
+    e.stopPropagation();
+    const next = btn.nextElementSibling;
+    if (!next) return;
+    const isOpen = next.classList.toggle('open');
+    btn.classList.toggle('open', isOpen);
+  });
+});
+
+// Clicking leaf buttons just highlights briefly
+document.querySelectorAll('.leaf').forEach(btn => {
+  btn.addEventListener('click', function(e) {
+    e.stopPropagation();
+    btn.style.transform = 'translateY(-2px)';
+    setTimeout(()=> btn.style.transform = '', 160);
+  });
+});
+</script>
+</body>
+</html>
